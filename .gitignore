@@ -1,0 +1,26 @@
+# Secrets / env — never commit
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+token.json
+
+# Internal notes — keep out of the public repo
+meeting.md
+tasks.md
+_granular-source/
+_extraction-notes.md
+*.private.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / node caches
+__pycache__/
+*.pyc
+.venv/
+node_modules/
