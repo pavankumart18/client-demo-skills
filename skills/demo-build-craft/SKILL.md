@@ -7,6 +7,22 @@ description: Use when architecting or writing the code for a web demo — choosi
 
 Every technical choice serves one fact: the demo is a file someone double-clicks on bad meeting-room Wi-Fi and forwards over email. So the default is **one self-contained client-side file**, domain knowledge in config with the logic kept generic, output streaming, and the UI alive. Lead with the four rules below — they're the ones that actually change the build.
 
+**The shape — every demo starts here:**
+```html
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/* all CSS inline; light + dark */</style></head><body>
+<div id="app"></div>
+<script>
+const CONFIG = { title:"…", examples:[…], prompt:"…", labels:{…} };  // ALL domain data lives here
+async function run(ex){ try {                       // one top-level try/catch
+    showProgress();                                 // never look frozen
+    const out = await generate(ex);                 // generic — reads only its argument + CONFIG
+    animateIn(render(out));                          // morph, don't snap
+} catch(e){ showError(e); } }
+// render/generate/animateIn stay 100% domain-free — a new domain edits CONFIG only.
+</script></body></html>
+```
+
 ---
 
 ## 1 · One file, inline everything, no CDN
