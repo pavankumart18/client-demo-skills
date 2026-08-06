@@ -14,6 +14,7 @@ A demo isn't done when it works on your machine — it's done when someone else 
 ## Shippable repo
 "Demo-ready" means someone else can run it unaided, right now. Make it **clone-and-run** in the call itself — no hidden setup. Keep the file set minimal (`index.html`, `config.js`, data file, `README.md`, `LICENSE`, `prompts.md`), add a `.gitignore` that hides secrets and internal notes, and a README that shows examples not architecture. **Protect the live demo**: make changes on a branch, keep the presenter's version always working, merge later. On Windows add a `.gitattributes` marking binaries so CRLF conversion can't corrupt them.
 > "You should just be able to point them to your GitHub repository and say clone it, run it — and in the call itself be able to run with it. It should be that clear." — the team
+> **Example — the shippable repo:** `index.html · config.js · data.json · README.md · LICENSE · prompts.md` + a `.gitignore` hiding `.env *.key credentials.json token.json meeting.md data/`. Personal identity, neutral names — `git clone && open index.html` runs it in the call.
 
 ## Deploy free and secure
 Free infrastructure only — no paid services, no custom domains. Deploy static front-ends to **GitHub Pages** (a private repo can still serve public Pages) or a free **Cloudflare** account for anything needing a worker. Prefer a **private repo** shared directly with whoever needs to clone it. Gate internal/sensitive demos behind access control (e.g. Cloudflare Access) and be careful what you put on Pages. Don't call it "live" until the owner has verified it serves the current build.
@@ -40,3 +41,6 @@ Demos live on public GitHub, so guard what goes in. **No client, company, or bra
 **The through-line:** clone-and-run on free hosting, prompts and catalog captured, and zero client IP in any public repo. One work-ID commit or a leaked env file is a security incident — these rules are the price of the fast public workflow.
 
 **Sister skills:** [[building-client-demos]] · [[demo-build-craft]] · [[presenting-and-storytelling]] · [[memory-and-improvement]]
+
+---
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

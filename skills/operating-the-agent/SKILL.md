@@ -30,6 +30,7 @@ The meta-skill: you're told *what* to build, not *how* — use the agent to figu
 ## Improve prompts with the LLM itself
 The model knows why it failed better than you do. **Before:** ask how you should prompt it for this task. **After an error:** ask "how should I prompt you next time so you don't make these mistakes?" and bank the winners in a prompts file the agent reads (~2 of 3 suggestions are keepers). Plan for tasks you want right first time; show a screenshot/drawing of the target UI; meta-prompt before expensive runs.
 > "One, I ask an LLM how I should prompt. Two, after I get an output, I tell it what errors it made and ask how I can prompt so it doesn't make these errors." — the team
+> **Example — the after-error meta-prompt:** "Here's the task and your last output. Name the 3 mistakes you made, and rewrite my prompt so you won't repeat them next time." → bank the keeper in `prompts.md`.
 
 ## Multi-model bake-off
 When quality matters, don't bet on one model. Fire the identical prompt at several chat models and coding agents (Claude Code, Codex, open-code…) in parallel, each writing to its own file/link, then judge and keep the best. Record *which model won this task type* and feed it into your "best model for X" reference. Models shift with every release — the bake-off gets the best output now and builds durable knowledge.
@@ -52,3 +53,6 @@ Agent budgets are a real constraint — the model that can't run doesn't demo. S
 **The through-line:** the scarce skill now is steering an agent toward a specific output when you don't know the path — push it hard, keep it honest with code and sandboxes, and bank what you learn so it fights harder next time.
 
 **Sister skills:** [[building-client-demos]] · [[demo-build-craft]] · [[memory-and-improvement]] · [[demo-strategy-and-scope]]
+
+---
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

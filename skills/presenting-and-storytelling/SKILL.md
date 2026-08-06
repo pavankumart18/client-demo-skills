@@ -33,6 +33,7 @@ Every finding needs a specific number — "the model performs better" dies; "252
 ## Action over analysis
 Every output answers "what do I do?" not "what do I know?" A dashboard is what people ask for when they don't know what they want — go further and give the answer: lead with the action, sink the analysis down, keep the dashboard one click away.
 Format: **do X → get this benefit → here's the proof.**
+> **Example — an action card, not a chart:** *Reroute 3 lanes before Friday's cutoff.* · **−$210k** penalty avoided · *why:* transit times 2.4σ above normal · `[ran for $1.10]`
 
 ## Research the audience before you present
 Don't pick what to demo at random or present without context. Feed an AI agent what you know about the stakeholders (transcripts, emails, role) and ask it what they care about and which prototype to show — then have it draft tailored talking points. Open by stating your objective: "I'd like your feedback on X," not a context-free walkthrough. The same build shown to the wrong stakeholder falls flat.
@@ -58,3 +59,6 @@ Any demo that reaches a client needs a one-page brief — what it does, what dat
 **The through-line:** the reviewer can judge a demo in one glance — so every second and every pixel goes to the output, the capability, and the number. Everything else waits until they ask.
 
 **Sister skills:** [[building-client-demos]] · [[demo-build-craft]] · [[demo-strategy-and-scope]] · [[delivery-sharing-and-safety]]
+
+---
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

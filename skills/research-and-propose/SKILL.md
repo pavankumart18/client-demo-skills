@@ -28,6 +28,7 @@ Explicitly tell the model to stop minimizing effort and bring everything: resear
 
 ## Propose, don't ask
 Don't hand the agent a spec and don't let it hand the question back to you. Have it **propose**: 2–3 concrete, ranked demo concepts for these people — each with what it shows, which leader it targets, the one capability it proves, and why it'll land — then recommend one with a lean. You're choosing between researched options, not staring at a blank prompt. A proposal is a decision made *for* you (see [[memory-and-improvement]] · decision-compression).
+> **Example — what a proposal looks like:** "For the VP of Marketing, 3 options ranked — **(1) Churn-save action board** (proves the one capability, moves her retention KPI) *— recommended*; (2) segment explorer; (3) campaign-ROI heatmap. Lead with (1): her stated pain is silent churn."
 
 ## Shape it into a demo
 Turn the chosen proposal into the build, then keep shaping it against the room: does it open on the output, prove the one capability in a glance, carry the number that matters to *these* stakeholders, run in one click? Iterate the proposal → primary build → align to their KPIs → the final demo. The research isn't a document you file; it's the thing that bends every later choice. Hand it to [[demo-build-craft]] to build and [[presenting-and-storytelling]] to make it land.
@@ -38,3 +39,6 @@ Turn the chosen proposal into the build, then keep shaping it against the room: 
 **The through-line:** research the client and the actual people in the room, tell the model to use everything it knows, and make it *propose* the demo that moves their number — so what you build is aimed at named people and a real metric before you write any code.
 
 **Sister skills:** [[building-client-demos]] · [[demo-strategy-and-scope]] · [[presenting-and-storytelling]] · [[ai-native-delivery]]
+
+---
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

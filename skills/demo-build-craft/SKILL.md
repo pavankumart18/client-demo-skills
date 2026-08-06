@@ -55,3 +55,6 @@ These matter but shouldn't crowd the four rules above. Put the durable ones in t
 **The through-line:** one small self-contained client-side file, domain in config and logic generic, everything alive — because the demo is a file you hand someone that has to just work when they double-click it.
 
 **Sister skills:** [[building-client-demos]] · [[demo-strategy-and-scope]] · [[operating-the-agent]] · [[delivery-sharing-and-safety]]
+
+---
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

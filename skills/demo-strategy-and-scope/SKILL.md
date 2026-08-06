@@ -54,3 +54,6 @@ When requirements are fuzzy, build a throwaway prototype to discover what's actu
 **The through-line:** a hard deadline and a live audience are what create the rhythm and prevent drift. Scope to what one person can show in one room, once.
 
 **Sister skills:** [[building-client-demos]] · [[demo-build-craft]] · [[presenting-and-storytelling]] · [[operating-the-agent]]
+
+---
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._
