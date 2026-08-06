@@ -43,4 +43,4 @@ Demos live on public GitHub, so guard what goes in. **No client, company, or bra
 **Sister skills:** [[building-client-demos]] · [[demo-build-craft]] · [[presenting-and-storytelling]] · [[memory-and-improvement]]
 
 ---
-_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026). Last benchmarked 2026-08 — adherence 0.36 → 0.93 with skill (blind LLM grader, single sample — directional). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

@@ -41,4 +41,4 @@ Turn the chosen proposal into the build, then keep shaping it against the room: 
 **Sister skills:** [[building-client-demos]] · [[demo-strategy-and-scope]] · [[presenting-and-storytelling]] · [[ai-native-delivery]]
 
 ---
-_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026). Last benchmarked 2026-08 — adherence 0.38 → 0.96 with skill (blind LLM grader, single sample — directional). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

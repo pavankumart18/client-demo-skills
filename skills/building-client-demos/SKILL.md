@@ -32,4 +32,4 @@ For full delivery engagements (not just a demo), the same philosophy scales up i
 A demo is theatre with a technical core. It only has to work once, in front of one audience, and make one capability unmistakably obvious. Scope for that, build for that, present for that, ship for that — and let each one make the next one faster.
 
 ---
-_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026). Last benchmarked 2026-08 — adherence 0.00 → 0.81 with skill (blind LLM grader, single sample — directional). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._

@@ -57,4 +57,4 @@ These matter but shouldn't crowd the four rules above. Put the durable ones in t
 **Sister skills:** [[building-client-demos]] · [[demo-strategy-and-scope]] · [[operating-the-agent]] · [[delivery-sharing-and-safety]]
 
 ---
-_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026); plays benchmarked on gemini-3.6-flash (2026-08). The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._
+_Provenance & half-life: distilled from the team's demo-building sessions (Nov 2025–Jul 2026). Last benchmarked 2026-08 — build ablation, 3 samples × 2 judge models: composite 0.51 (no skill) → 0.73 (this skill), ~3–5σ; judges 2.5 → 7.1/10. The plays are durable, but any model / prompt / pricing specific decays fast — re-run the benchmark against the current model before trusting a number, and retire a rule the model already follows on its own._
