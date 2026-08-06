@@ -16,9 +16,7 @@ Set the target before you build. Every task traces to a specific meeting with a 
 > "For a 30-second demo this is perfect. If we had a demo today, I could manage with this. So in that sense, it's a pass." — the team
 
 ## Anchor every task to a real deadline
-Tie the task to a real event and its exact time, define it tightly (one artifact, the one question it answers, what's explicitly out of scope, how good "good enough" is), and anticipate the ask — clients say "need it tomorrow" on work with a month's runway. A task with no anchoring event has no definition of done and over-builds.
-> "This meeting is at 6:00 PM IST. So if you can get it to me by 5:30, that gives me enough time." — the team
-
+Tie the task to a real event and its exact time — a task with no anchoring event has no definition of done and over-builds. Anticipate the ask: clients say "need it tomorrow" on a month's runway.
 **Assignment template:** what to build · what it should show · what NOT to build · deadline · quality bar.
 
 ## Speed first, then tighten
@@ -30,16 +28,14 @@ Run many loosely-scoped probes in parallel, get *something* on screen fast, deep
 > "Drop it then. We'll come back to that in a few months when the models improve." — the team
 
 ## Keep it small; drop the hard parts
-A small end-to-end demo beats a large half-working one. When a piece gets hard or overloads the demo, defer or drop it — and if the dropped capability matters, show it as its own standalone demo. The agent will usually do it better later anyway.
-> "When something gets hard, drop the functionality. You can always create a standalone demo to show that function. Keep the demo small." — the team
+A small end-to-end demo beats a large half-working one. When a piece gets hard or overloads the demo, defer or drop it — show a dropped-but-important capability as its own standalone demo later.
 
 ## The three-minute demo test
 The scoping metric: **can you record the whole end-to-end workflow as a ~3-minute video?** If yes, the sponsor can demo it live in ~10 minutes. If it won't fit, it's too complex — cut until it does. If the spec asks for 10 things, ship the first 2 fully and say "the rest follow similarly." Recording *is* the QA: friction on camera = friction in the room.
 > "If you're able to complete that entire workflow in 3 minutes, [the sponsor] will be able to demo it in 10. If you're not, the application is too complex for him to demo." — the team
 
 ## Build only to demo depth
-Build only as deep as the presentation actually reaches. If the demo never surfaces the rules layer, the server, or the persistence — don't build it. "A real product would need this" is not "this demo needs this." Prefer client-side approaches that dodge infrastructure entirely.
-> "The presentations I've been seeing don't even go to the DBT rules explanations. So no point setting up a server there." — the team
+Build only as deep as the presentation actually reaches — if the demo never surfaces the rules layer, the server, or persistence, don't build it. "A real product would need this" ≠ "this demo needs this." Prefer client-side that dodges infrastructure.
 
 ## Avoid crowded problems
 Don't enter spaces where base models are improving fast on their own and everyone's already competing — you'll be outrun. Pick angles where the team's edge (orchestration, domain framing, a clever demo) makes the difference. Where models are improving fast, waiting is often the correct move.

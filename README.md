@@ -1,6 +1,6 @@
 # Client Demo Skills
 
-**8 master [Claude Code](https://docs.claude.com/en/docs/claude-code) skills for building compelling client demos — and running AI-native delivery — with coding agents.**
+**9 master [Claude Code](https://docs.claude.com/en/docs/claude-code) skills for building compelling client demos — and running AI-native delivery — with coding agents.**
 
 These distill the operating doctrine of a mentorship-driven team that shipped a client-facing demo almost every day using coding agents, into installable skills. Drop them into any agent's skills folder and it will build demos the same way: output-first, single-file, obviously-capable, and demo-ready in one live run.
 
@@ -36,12 +36,13 @@ The agent picks up each skill from its `description` and invokes it when the sit
 
 ---
 
-## The catalog — 8 master skills
+## The catalog — 9 master skills
 
 | Skill | What it covers |
 |---|---|
-| ▶ **[building-client-demos](skills/building-client-demos/SKILL.md)** | Master orchestrator — the one idea and the full arc from ask to landed demo, sequencing the seven below. |
+| ▶ **[building-client-demos](skills/building-client-demos/SKILL.md)** | Master orchestrator — the one idea and the full arc from ask to landed demo, sequencing the eight below. |
 | **[demo-strategy-and-scope](skills/demo-strategy-and-scope/SKILL.md)** | What to build, how deep, and when it's done: demo-not-product, deadline-anchoring, speed-first, explore-broad-cut-fast, keep-it-small, the 3-minute test, build-to-demo-depth, avoiding crowded / bypassing hard problems, prototype-then-productionize. |
+| **[research-and-propose](skills/research-and-propose/SKILL.md)** | Before building: research the client, its industry, and the leaders in the room; make the model use all its knowledge (research, design, domain) to propose a tailored demo and shape it — know-the-client, know-the-room, anchor-on-their-KPIs, propose-don't-ask. |
 | **[presenting-and-storytelling](skills/presenting-and-storytelling/SKILL.md)** | Making a demo land: output-first, capability-obvious, one-click, self-explanatory, quantify, action-over-analysis, research-the-audience, choreograph, show-the-why, single-glance-insight, client-handoff-brief. |
 | **[demo-build-craft](skills/demo-build-craft/SKILL.md)** | How to build it: single-file, frontend-first, standard stack, config-not-code, compress-everything, reproducible pipeline, stream-and-progress, animate-transitions, clean-code standards. |
 | **[operating-the-agent](skills/operating-the-agent/SKILL.md)** | Steering coding agents: drive-hard, strip-bloat, keep-models-current, steer-don't-ask-how, improve-prompts-with-the-llm, multi-model bake-off, sandbox-and-verify, reliability-over-llm, token efficiency. |

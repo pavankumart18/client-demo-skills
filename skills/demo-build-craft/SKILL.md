@@ -5,50 +5,37 @@ description: Use when architecting or writing the code for a web demo — choosi
 
 # Demo Build Craft
 
-Every technical choice serves the demo context: it must load on bad meeting-room Wi-Fi, clone-and-run in the call, and forward over email. So the default shape is **one self-contained client-side file**, everything compressed, domain knowledge in config and logic kept generic, output streaming, UI animated, and code short enough to read in a glance.
-
-**The plays:** single-file · frontend-first · standard-stack · config-not-code · compress-everything · reproducible-pipeline · stream-and-progress · animate-transitions · clean-code
+Every technical choice serves one fact: the demo is a file someone double-clicks on bad meeting-room Wi-Fi and forwards over email. So the default is **one self-contained client-side file**, domain knowledge in config with the logic kept generic, output streaming, and the UI alive. Lead with the four rules below — they're the ones that actually change the build.
 
 ---
 
-## Single-file demo
-The default shape is one self-contained file: an `index.html` that runs on double-click, or a script runnable with one `uv run <raw-github-url>` command using inline dependencies — zero install. Embed assets (images, small binaries) as `data:` URIs so it stands alone. Keep the repo tiny: `index.html`, `config.js`, a data file, `README.md`, `LICENSE`, `prompts.md` — nothing else. Reuse code ~99% across pages.
-> "Single index.html bundle. Ideally runnable without installation using uvx and a GitHub URL." — the team
+## 1 · One file, inline everything, no CDN
+The deliverable is a single `index.html` that runs on double-click — or one `uv run <raw-url>` with inline deps. Zero install, no backend (a backend is "one of those rare exceptions"), no CDN `<script>`/`<link>` — **inline the CSS, the JS, and the assets** (images/data as `data:` URIs) so the file stands alone. Call the LLM straight from the browser; run compute in-browser (Pyodide, WASM, DuckDB). This is the single highest-value rule: a CDN that won't load on bad Wi-Fi is a blank screen in the room.
+> "Single index.html bundle. Ideally runnable without installation using uvx and a GitHub URL." · "No backend — I can now see a way to completely avoid it." — the team
 
-## Frontend first
-Default to a pure client-side app; a backend is "one of those rare exceptions." Call the LLM directly from the browser, let the user paste their key into localStorage, and run compute in-browser (Pyodide, WASM, DuckDB/SQLite, WebContainers). Ship a masked / row-level-secured dataset queried from a static host so each viewer reads only their own rows — no server. Add a proxy only for a genuine blocker (an unavoidable CORS/websocket case).
-> "No backend. Why? Because I thought earlier we can't avoid it — I can now see a way to completely avoid it. All around the theme of simplification." — the team
+## 2 · Config, not code
+Push everything domain-specific — prompts, schemas, labels, data — into a `CONFIG` object at the top as (almost) pure data, and keep the logic below it **completely generic**. The real test: adding a new domain must mean editing `CONFIG` only; if logic must change, 2–3 lines, not new functions per case. Naming a `CONFIG` object isn't enough — the logic underneath has to actually be domain-free.
+> "script.js should not have anything analysis-specific. Tomorrow when I add modeling, you'll only update config.js." — the team
 
-## Use the standard stack
-Reach for the team's small reusable client-side pieces instead of rebuilding plumbing: a **bootstrap LLM-provider** helper (base URL + key), an **async LLM streaming** helper, a **saveform** localStorage persistence helper, and a Supabase-style client for sessions/login and storing runs. Copy patterns from an existing working demo of the same shape rather than starting blank. Your time goes to the capability, not the boilerplate.
-> "These typically constitute part of our standard demo stack — bootstrap LLM provider, async LLM streaming, saveform persistence." — the team
+## 3 · Never look frozen — progress + one top-level try/catch
+A demo must never appear stuck. Stream LLM output token-by-token, show a progress indicator for anything slow (model load, Pyodide, batch runs), and wrap the whole thing in **a single top-level try/catch** — one global handler, not defensive try/catch at every step. Make this explicit and early; it's the rule agents skip most.
+> "We definitely want it streaming. Show a progress indicator for any long computation. Always show errors — but use a single top-level catch block." — the team
 
-## Config, not code
-Push everything domain-specific into `config.js` as (almost) pure data — prompts, schemas, labels, blueprints — and keep `script.js` completely generic. Adding a new capability should mean editing config only; if logic must change, keep it to 2-3 lines, not new functions per case. This is the scaffolding that lets you build a much larger, extensible codebase on top of what the agent produces.
-> "script.js should not have anything analysis-specific. Everything should come from the user input. Tomorrow when I tell you to add modeling, you'll only need to update config.js." — the team
-
-## Compress everything
-Obsess over size — it's what makes demos load on bad Wi-Fi and forward over email. Images: ultra-compressed at high quality, small resolution fine (e.g. 320×320), ~**50 KB** each, always **AVIF or WebP**. Config: tiny, "30 lines, max 50," reads like data not a program. Repos: a handful of files, no committed data. Deleting code is always a win.
-> "The images must be ultra-compressed, at high quality… keep it to 50 KB. Always use either AVIF or WebP." · "This YAML cannot be this complicated. Tiny meaning 30 lines. Max 50." — the team
-
-## Reproducible pipeline
-Once a demo works, make it reproducible (after it works, not before). Provide a clean run path — pasteable shell commands or a single `uv run <raw-url>` with inline deps. Commit the scripts and `index.html`; commit **no data** — not source, not intermediate, not derived — the scripts regenerate any intermediate data. Capture the prompts too (see [[delivery-sharing-and-safety]]).
-> "No data committed in the repository. Not even intermediate data. If I run whatever scripts are required, it should be able to create any intermediate data." — the team
-
-## Stream output and show progress
-A demo should never look frozen. Stream LLM output token-by-token (real streaming), show a progress indicator for anything slow (model loading, Pyodide, batch runs), and surface errors with a **single top-level try/catch** — one global wrapper, not defensive try/catch at every stage. Perceived responsiveness is half the impression.
-> "We definitely want it streaming the output. Show a progress indicator for any long computation. Always show error messages — but use a single top-level catch block." — the team
-
-## Animate transitions
-Demo UI should feel alive and real. Animate state changes smoothly (e.g. D3) so views morph rather than snap; use the "generating" effect of cards/arrows fanning out and filling in sequence; fit content to the viewport with no scrolling at any resolution; support **both light and dark themes**; use real photos and backgrounds over placeholder dots. A demo is presented as a real product, not a draft.
-> "Convert this into a smooth transition using D3… the right side should animate instead of jump." · "The tree map should fit within the viewport without scrolling at any resolution." — the team
-
-## Clean-code standards
-House rules, banked in the agent's style file so they apply on every build (see [[memory-and-improvement]]): **short and readable above all** (tens of lines, not hundreds); **lowercase-with-hyphens** repo/file names; **fast modern tools** (`uv`, `oxlint` over eslint, `httpx` over requests, `typer` over argparse); **static typing**; clean typography (no em-dashes, event listeners not inline `onclick`); docs show examples, not architecture.
-> "The code should be short and readable." · "In all repositories going forward only use lowercase with hyphens." — the team
+## 4 · Feel real — animate, fit the viewport, both themes
+Demo UI should feel like a product, not a draft. Animate state changes so views morph rather than snap (the "cards fanning out and filling in" reads as *something is happening*), fit content to the viewport with **no scrolling at any resolution**, support **light and dark**, and use real photos over placeholder dots.
+> "Convert this into a smooth transition — the right side should animate instead of jump." · "It should fit within the viewport without scrolling at any resolution." — the team
 
 ---
 
-**The through-line:** one small self-contained client-side file, domain in config and logic generic, everything compressed and animated — because the demo is a file you hand someone that has to just work when they double-click it.
+## Also — banked, not foregrounded
+These matter but shouldn't crowd the four rules above. Put the durable ones in the agent's style file (see [[memory-and-improvement]]) so they apply on every build without spending prompt space:
+- **Standard reusable stack** — copy from a working demo of the same shape: a bootstrap LLM-provider helper, an async streaming helper, a saveform localStorage helper, a Supabase-style client for sessions.
+- **Compress** — images ultra-compressed, ~50 KB, AVIF/WebP; config tiny ("30 lines, max 50"); deleting code is a win.
+- **Reproducible** (after it works, not before) — commit the scripts and `index.html`, commit **no data**; scripts regenerate any intermediate data. Capture the prompts (see [[delivery-sharing-and-safety]]).
+- **Clean-code house rules** — short and readable (tens of lines), lowercase-with-hyphens names, fast modern tools (`uv`, `oxlint`, `httpx`, `typer`), static typing, event listeners not inline `onclick`.
+
+---
+
+**The through-line:** one small self-contained client-side file, domain in config and logic generic, everything alive — because the demo is a file you hand someone that has to just work when they double-click it.
 
 **Sister skills:** [[building-client-demos]] · [[demo-strategy-and-scope]] · [[operating-the-agent]] · [[delivery-sharing-and-safety]]

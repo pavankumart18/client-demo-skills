@@ -28,13 +28,10 @@ A demo gets forwarded and opened by someone who wasn't in the room — it must e
 > "Add a three-four paragraph explanation of what each app does at the beginning, so somebody who looks at this page without any context of our discussion understands what this demo is doing." — the team
 
 ## Quantify the story
-Every finding needs a specific number. "The model performs better" dies in a client meeting; "252 test cases, 100% pass rate" is a slide. Convert every qualitative claim to a figure — counts, percentages, pass rates, dollars, latency — and always capture the **cost** of the demo itself, often the headline. Don't let the LLM compute figures in-prose; have it write code (see [[operating-the-agent]]).
-> "$22 for 2,300 slides." · "252 test cases, 100% pass rate." · "this is the kind of thing you can do for about $2." — the team
+Every finding needs a specific number — "the model performs better" dies; "252 test cases, 100% pass rate" is a slide. Convert every qualitative claim to a figure (counts, %, pass rates, latency, dollars), and always capture the demo's own **cost** — often the headline. Have the LLM write code for figures, never compute them in-prose (see [[operating-the-agent]]).
 
 ## Action over analysis
-Every output should answer "what do I do?" not "what do I know?" A dashboard is what people ask for when they don't know what they want. Go further and give the answer: lead with the action, bubble actions up, sink the analysis down, keep the dashboard one click away. Put the most important thing at the front, never buried.
-> "As you shift from an analysis dashboard to an action dashboard, the actions should bubble up and the analysis should sink down below." — the team
-
+Every output answers "what do I do?" not "what do I know?" A dashboard is what people ask for when they don't know what they want — go further and give the answer: lead with the action, sink the analysis down, keep the dashboard one click away.
 Format: **do X → get this benefit → here's the proof.**
 
 ## Research the audience before you present
@@ -42,8 +39,7 @@ Don't pick what to demo at random or present without context. Feed an AI agent w
 > "Instead of choosing prototypes randomly, use AI agents to research stakeholders using available context and transcripts to determine the most relevant solution to present." — the team
 
 ## Choreograph the live run
-A demo is rehearsed, not improvised. Script the run beat by beat — opening, each click, the switch that reveals the "aha," the close. Build **presenter controls** (a speed slider, pause/resume, step-back) so the room's pace drives the story, not the app's. Keep it to the length you'll actually get.
-> "Here's how I'll conduct the demo. I'll pull up one of your malls and say, look — now there's this person… then I'll switch to a different user… That entire demo won't take more than 3 minutes." — the team
+A demo is rehearsed, not improvised. Script the run beat by beat (opening → each click → the "aha" reveal → close), and build **presenter controls** (speed slider, pause/resume, step-back) so the room's pace drives the story. Keep it to the length you'll actually get.
 
 ## Show the why, not just the what
 Every result carries its reason — you'll have to explain it to the client, and a reviewer only trusts what they can validate. Surface *why* alongside each output; for agentic changes show the **before/after diff** on hover; log the steps as an in-app audit trail; use color + hover reasons to critique parts, then synthesize.
